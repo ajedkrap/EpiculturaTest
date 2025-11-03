@@ -1,0 +1,8 @@
+export const LOGIN = "LOGIN"
+export const LOGIN_SUCCESS = "LOGIN_SUCCESS"
+export const LOGIN_FAILED = "LOGIN_FAILED"
+export const LOGOUT = "LOGOUT"
+export const GET_SCHEDULE = "GET_SCHEDULE"
+export const GET_SCHEDULE_FAILED = "GET_SCHEDULE_FAILED"
+export const GET_SCHEDULE_SUCCESS = "GET_SCHEDULE_SUCCESS"
+export const ADD_SCHEDULE = "ADD_SCHEDULE"
