@@ -1,21 +1,23 @@
-import { Dispatch } from "redux";
-import constans from "../utils/constans";
-import axios from "axios";
-import { GET_SCHEDULE } from "../store/actionTypes";
+import constans from '../utils/constans';
+import axios from 'axios';
+import { TSchedule } from '../utils/Types';
+import { Dispatch } from 'redux';
+import { ADD_SCHEDULE } from '../store/actionTypes';
+// import { GET_SCHEDULE } from "../store/actionTypes";
 
+export const getSchedule = async (): Promise<TSchedule[]> => {
+  try {
+    const response = await axios.get(constans.BASE_URL + 'jadwalruangan');
+    return Promise.resolve(response.data.data as TSchedule[]);
+  } catch (err) {
+    console.log(err);
+    return Promise.reject([]);
+  }
+};
 
-
-export const getSchedule = async ( dispatch: Dispatch) => {
-    try {
-      const response = await axios.get(constans.BASE_URL + 'jadwalruangan');
-      dispatch({
-        type: GET_SCHEDULE,
-        payload: response.data,
-      });
-  
-      return Promise.resolve(true);
-    } catch {
-      return Promise.reject(false);
-    }
-  };
-  
+export const addSchedule = async (schedule: TSchedule, dispatch: Dispatch) => {
+  dispatch({
+    type: ADD_SCHEDULE,
+    payload: schedule,
+  });
+};

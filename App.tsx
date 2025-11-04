@@ -5,14 +5,17 @@
  * @format
  */
 
-import { userStore } from './src/store';
+import { appStorage, appPersistor } from './src/store';
 import { Provider } from 'react-redux';
 import ApplicationNavigator from './src/navigator/ApplicationNavigator';
+import { PersistGate } from 'redux-persist/integration/react';
 
 const App = () => {
   return (
-    <Provider store={userStore}>
-      <ApplicationNavigator />
+    <Provider store={appStorage}>
+      <PersistGate persistor={appPersistor}>
+        <ApplicationNavigator />
+      </PersistGate>
     </Provider>
   );
 };

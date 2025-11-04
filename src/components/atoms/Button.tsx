@@ -43,7 +43,7 @@ export interface IButtonProps extends TouchableOpacityProps {
   rightBadge?: TBadge;
 }
 
-const Button: React.FC<IButtonProps> = (props) => {
+const Button: React.FC<IButtonProps> = props => {
   const { text = '', loading, textStyle = {}, ...otherProps } = props;
 
   return (
@@ -52,9 +52,7 @@ const Button: React.FC<IButtonProps> = (props) => {
         <ActivityIndicator size="small" />
       ) : (
         <>
-          <Label style={[{ lineHeight: s(27), fontSize: s(24) }, textStyle]}>
-            {text}
-          </Label>
+          <Label style={[{ fontSize: s(24) }, textStyle]}>{text}</Label>
         </>
       )}
     </TouchableOpacity>

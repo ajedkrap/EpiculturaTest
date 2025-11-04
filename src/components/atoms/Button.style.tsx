@@ -4,7 +4,7 @@ import { StyleSheet, ViewStyle, TextStyle } from 'react-native';
 export type TButtonSize = 'large' | 'medium' | 'small' | undefined;
 
 const styles = StyleSheet.create<ViewStyle | TextStyle | any>({
-  container: {}
+  container: {},
 });
 
 export default styles;

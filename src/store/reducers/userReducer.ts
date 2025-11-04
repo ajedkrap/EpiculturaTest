@@ -1,5 +1,6 @@
 import { Action } from '@reduxjs/toolkit';
-import { ADD_SCHEDULE, LOGIN_SUCCESS } from '../actionTypes';
+import { ADD_SCHEDULE, LOGIN_SUCCESS, LOGOUT } from '../actionTypes';
+import { TSchedule } from '../../utils/Types';
 
 export interface ICommonAction<T> extends Action {
   type: string;
@@ -8,26 +9,27 @@ export interface ICommonAction<T> extends Action {
 }
 
 export type TUserReducerState = {
-    isLogin: boolean,
-    userCreds: {
-        email: string,
-        password: string
-    },
-    rooms : any[],
-    schedule : any[]
-}
+  isLogin: boolean;
+  userCreds: {
+    email: string;
+    password: string;
+  };
+  schedule: TSchedule[];
+};
 
-const initialState = {
+const initialState: TUserReducerState = {
   isLogin: false,
   userCreds: {
     email: '',
     password: '',
   },
-  rooms: [],
   schedule: [],
 };
 
-export default (state = initialState, action: ICommonAction<any>) => {
+export default (
+  state = initialState,
+  action: ICommonAction<any>,
+): TUserReducerState => {
   switch (action.type) {
     case LOGIN_SUCCESS:
       return {
@@ -41,6 +43,9 @@ export default (state = initialState, action: ICommonAction<any>) => {
         ...state,
         schedule: newSchedule,
       };
+    case LOGOUT:{
+      return initialState
+    }
     default:
       return state;
   }

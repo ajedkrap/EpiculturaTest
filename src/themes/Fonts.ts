@@ -22,7 +22,7 @@ export const FontWeight: Record<TFontWeight, TextStyle> = {
 
 const Fonts = (...styles: (TFontCombined | TextStyle | 'italic' | '')[]) => {
   let resultStyle: TextStyle = {
-    fontFamily: 'Roboto-Regular',
+    fontFamily: 'Lato-Regular',
     fontSize: s(12),
   };
 
@@ -34,7 +34,7 @@ const Fonts = (...styles: (TFontCombined | TextStyle | 'italic' | '')[]) => {
         case 'bold': {
           resultStyle = {
             ...resultStyle,
-            fontFamily: `Roboto-${capitalize(style)}`,
+            fontFamily: `Lato-${capitalize(style)}`,
             ...(Platform.OS === 'ios' && FontWeight[style]),
           };
           break;
@@ -44,7 +44,7 @@ const Fonts = (...styles: (TFontCombined | TextStyle | 'italic' | '')[]) => {
             ...resultStyle,
             fontFamily:
               resultStyle.fontFamily?.split('-')[1] === 'Regular'
-                ? 'Roboto-Italic'
+                ? 'Lato-Italic'
                 : `${resultStyle.fontFamily}Italic`,
           };
           break;

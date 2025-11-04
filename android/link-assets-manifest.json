@@ -40,6 +40,10 @@
     {
       "path": "assets/fonts/Lato-ThinItalic.ttf",
       "sha1": "ff4a1a9fe2dcc41d993f4c5067a3baa1c456ff97"
+    },
+    {
+      "path": "assets/fonts/MaterialDesignIcons.ttf",
+      "sha1": "4f51a4dc75a68d3e57321c448efddea23c8a9db0"
     }
   ]
 }

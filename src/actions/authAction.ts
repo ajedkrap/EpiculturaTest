@@ -1,7 +1,7 @@
 import axios from 'axios';
 import constans from '../utils/constans';
 import { Dispatch } from 'redux';
-import { LOGIN_SUCCESS } from '../store/actionTypes';
+import { LOGIN_SUCCESS, LOGOUT } from '../store/actionTypes';
 
 export type TLoginPayload = {
   email: string;
@@ -17,7 +17,12 @@ export const login = async (payload: TLoginPayload, dispatch: Dispatch) => {
     });
 
     return Promise.resolve(true);
-  } catch {
+  } catch (err) {
+    console.log(err);
     return Promise.reject(false);
   }
+};
+
+export const logout = async (dispatch: Dispatch) => {
+  dispatch({ type: LOGOUT });
 };
