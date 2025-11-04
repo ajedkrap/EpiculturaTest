@@ -12,9 +12,11 @@ import styles from './BookingForm.style';
 import { s } from '../themes/Scale';
 import Header from '../components/molecules/Header';
 import Input from '../components/atoms/Input';
-import RNDateTimePicker from '@react-native-community/datetimepicker';
+import RNDateTimePicker, {
+  DateTimePickerAndroid,
+} from '@react-native-community/datetimepicker';
 import moment from 'moment';
-import { Alert, TouchableOpacity } from 'react-native';
+import { Alert, Platform, TouchableOpacity } from 'react-native';
 import { TAppParamList } from '../navigator/paramList';
 import { StackNavigationProp } from '@react-navigation/stack';
 import constans from '../utils/constans';
@@ -103,7 +105,26 @@ const BookingForm: React.FC<IBoookingForm> = ({ navigation }) => {
             ))}
           </Column>
         )}
-        <TouchableOpacity onPress={() => setShowDate(!showDate)}>
+        <TouchableOpacity
+          onPress={() => {
+            if (Platform.OS === 'android') {
+              DateTimePickerAndroid.open({
+                value:
+                  form.tanggal === ''
+                    ? new Date()
+                    : moment(form.tanggal, 'DD-MM-YYYY').toDate(),
+                onChange: (_, date: Date | undefined) => {
+                  setShowDate(false);
+                  onChangeForm(moment(date).format('DD-MM-YYYY'), 'tanggal');
+                },
+                mode: 'date',
+                is24Hour: true,
+              });
+            } else {
+              setShowDate(!showDate);
+            }
+          }}
+        >
           <Row style={styles.inputCont}>
             <Label color={form.tanggal !== '' ? '#000000' : 'rgba(0,0,0,0.35)'}>
               {form.tanggal === ''
@@ -114,7 +135,7 @@ const BookingForm: React.FC<IBoookingForm> = ({ navigation }) => {
           </Row>
         </TouchableOpacity>
 
-        {showDate && (
+        {Platform.OS === 'ios' && showDate && (
           <RNDateTimePicker
             mode="date"
             value={
@@ -129,7 +150,27 @@ const BookingForm: React.FC<IBoookingForm> = ({ navigation }) => {
           />
         )}
 
-        <TouchableOpacity onPress={() => setShowStartTime(!showStartTime)}>
+        <TouchableOpacity
+          onPress={() => {
+            if (Platform.OS === 'android') {
+              DateTimePickerAndroid.open({
+                display: 'spinner',
+                value:
+                  form.waktu_mulai === ''
+                    ? new Date()
+                    : moment(form.waktu_mulai, 'HH:mm').toDate(),
+                onChange: (_, date: Date | undefined) => {
+                  setShowStartTime(false);
+                  onChangeForm(moment(date).format('HH:mm'), 'waktu_mulai');
+                },
+                mode: 'time',
+                is24Hour: true,
+              });
+            } else {
+              setShowStartTime(!showStartTime);
+            }
+          }}
+        >
           <Row style={styles.inputCont}>
             <Label
               color={form.waktu_mulai !== '' ? '#000000' : 'rgba(0,0,0,0.35)'}
@@ -142,10 +183,9 @@ const BookingForm: React.FC<IBoookingForm> = ({ navigation }) => {
           </Row>
         </TouchableOpacity>
 
-        {showStartTime && (
+        {Platform.OS === 'ios' && showStartTime && (
           <RNDateTimePicker
             mode="time"
-            design="material"
             is24Hour={true}
             value={
               form.waktu_mulai === ''
@@ -153,12 +193,30 @@ const BookingForm: React.FC<IBoookingForm> = ({ navigation }) => {
                 : moment(form.waktu_mulai, 'HH:mm').toDate()
             }
             onChange={(_, date: Date | undefined) => {
-              setShowStartTime(false);
               onChangeForm(moment(date).format('HH:mm'), 'waktu_mulai');
             }}
           />
         )}
-        <TouchableOpacity onPress={() => setShowEndTime(!showEndTime)}>
+        <TouchableOpacity
+          onPress={() => {
+            if (Platform.OS === 'android') {
+              DateTimePickerAndroid.open({
+                display: 'spinner',
+                value:
+                  form.waktu_selesai === ''
+                    ? new Date()
+                    : moment(form.waktu_selesai, 'HH:mm').toDate(),
+                onChange: (_, date: Date | undefined) => {
+                  onChangeForm(moment(date).format('HH:mm'), 'waktu_selesai');
+                },
+                mode: 'time',
+                is24Hour: true,
+              });
+            } else {
+              setShowStartTime(!showStartTime);
+            }
+          }}
+        >
           <Row style={styles.inputCont}>
             <Label
               color={form.waktu_selesai !== '' ? '#000000' : 'rgba(0,0,0,0.35)'}
@@ -171,7 +229,7 @@ const BookingForm: React.FC<IBoookingForm> = ({ navigation }) => {
           </Row>
         </TouchableOpacity>
 
-        {showEndTime && (
+        {Platform.OS === 'ios' && showEndTime && (
           <RNDateTimePicker
             mode="time"
             is24Hour={true}

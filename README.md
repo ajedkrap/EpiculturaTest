@@ -7,10 +7,10 @@ This app were meant to fulfill epicultura technical test
 
 ## Screen Recording
 Android: 
-
+[](https://drive.google.com/file/d/1G7mP8X3IDjshXMvUQeJ4UbraIoKnQCAo/view?usp=sharing)
 
 iOS:
-[iOS App](https://drive.google.com/file/d/1TD2GUXG3QSa2m3Vf1AGH-oHxCbZiFEDd/view?usp=sharing)
+[](https://drive.google.com/file/d/1TD2GUXG3QSa2m3Vf1AGH-oHxCbZiFEDd/view?usp=sharing)
 
 ## Step 1: Start Metro
 
